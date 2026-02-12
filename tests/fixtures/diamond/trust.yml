@@ -1,0 +1,24 @@
+# Trust profile for the diamond workflow
+name: diamond-trust
+
+# Integrity checks
+required_checksums: true
+required_signatures: false
+
+# Only allow execution on these sites (from sites.yml)
+allowed_sites:
+  - local
+  - condorpool
+
+# No container restrictions for the diamond workflow
+allowed_containers: []
+
+# Additional policies
+policies:
+  # Transformations must be stageable (not installed)
+  require_stageable_executables: true
+  # All executables must reside under this base path
+  allowed_executable_base: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow
+  # Input files must come from the local site
+  allowed_replica_sites:
+    - local

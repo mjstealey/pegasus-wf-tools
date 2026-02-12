@@ -1,0 +1,16 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 02-02-26T10:18:25Z
+pegasus: 5.0.4
+transformations:
+- name: wc
+  sites:
+  - name: condorpool
+    pfn: /usr/bin/wc
+    type: installed
+- name: split
+  sites:
+  - name: condorpool
+    pfn: /usr/bin/split
+    type: installed

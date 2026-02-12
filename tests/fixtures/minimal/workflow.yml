@@ -1,0 +1,12 @@
+pegasus: "5.0"
+name: minimal
+jobs:
+- type: job
+  name: hello
+  id: ID0000001
+  arguments: ["-o", "output.txt"]
+  uses:
+  - lfn: output.txt
+    type: output
+    stageOut: true
+    registerReplica: false

@@ -1,0 +1,5 @@
+# Missing required pegasus version and has no sites
+pegasus: "5.0"
+transformations:
+- name: broken_transform
+  sites: []

@@ -1,0 +1,10 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 02-02-26T10:18:25Z
+pegasus: 5.0.4
+replicas:
+- lfn: pegasus.html
+  pfns:
+  - site: local
+    pfn: /Users/stealey/PegasusAI/pegasus-macos-local/split-workflow/split-workflow/input/pegasus.html

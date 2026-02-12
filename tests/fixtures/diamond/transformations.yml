@@ -1,0 +1,21 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 01-29-26T17:29:48Z
+pegasus: 5.0.4
+transformations:
+- name: preprocess
+  sites:
+  - name: condorpool
+    pfn: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/diamond-workflow/bin/preprocess
+    type: stageable
+- name: findrange
+  sites:
+  - name: condorpool
+    pfn: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/diamond-workflow/bin/findrange
+    type: stageable
+- name: analyze
+  sites:
+  - name: condorpool
+    pfn: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/diamond-workflow/bin/analyze
+    type: stageable

@@ -1,0 +1,72 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 02-02-26T10:17:19Z
+pegasus: 5.0.4
+name: merge
+jobs:
+- type: job
+  name: ls
+  id: ID0000001
+  stdout: bin_0.txt
+  arguments:
+  - -l
+  - /bin
+  uses:
+  - lfn: bin_0.txt
+    type: output
+    stageOut: true
+    registerReplica: false
+- type: job
+  name: ls
+  id: ID0000002
+  stdout: bin_1.txt
+  arguments:
+  - -l
+  - /usr/bin
+  uses:
+  - lfn: bin_1.txt
+    type: output
+    stageOut: true
+    registerReplica: false
+- type: job
+  name: ls
+  id: ID0000003
+  stdout: bin_2.txt
+  arguments:
+  - -l
+  - /usr/local/bin
+  uses:
+  - lfn: bin_2.txt
+    type: output
+    stageOut: true
+    registerReplica: false
+- type: job
+  name: cat
+  id: ID0000004
+  stdout: binaries.txt
+  arguments:
+  - bin_0.txt
+  - bin_1.txt
+  - bin_2.txt
+  uses:
+  - lfn: binaries.txt
+    type: output
+    stageOut: true
+    registerReplica: true
+  - lfn: bin_2.txt
+    type: input
+  - lfn: bin_0.txt
+    type: input
+  - lfn: bin_1.txt
+    type: input
+jobDependencies:
+- id: ID0000001
+  children:
+  - ID0000004
+- id: ID0000002
+  children:
+  - ID0000004
+- id: ID0000003
+  children:
+  - ID0000004

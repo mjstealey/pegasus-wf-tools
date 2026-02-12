@@ -1,0 +1,7 @@
+# Missing required 'name' field, has invalid job with no 'id'
+pegasus: "5.0"
+jobs:
+- type: job
+  name: broken_job
+  arguments: []
+  uses: []

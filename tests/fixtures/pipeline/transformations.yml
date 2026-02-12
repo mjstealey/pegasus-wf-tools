@@ -1,0 +1,16 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 02-02-26T10:17:40Z
+pegasus: 5.0.4
+transformations:
+- name: curl
+  sites:
+  - name: condorpool
+    pfn: /usr/bin/curl
+    type: installed
+- name: wc
+  sites:
+  - name: condorpool
+    pfn: /usr/bin/wc
+    type: installed

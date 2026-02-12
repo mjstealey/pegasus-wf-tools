@@ -1,0 +1,31 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 01-29-26T17:29:48Z
+pegasus: 5.0.4
+sites:
+- name: local
+  directories:
+  - type: sharedScratch
+    path: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/scratch
+    sharedFileSystem: false
+    fileServers:
+    - url: file:///Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/scratch
+      operation: all
+  - type: localStorage
+    path: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/output
+    sharedFileSystem: false
+    fileServers:
+    - url: file:///Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/output
+      operation: all
+- name: condorpool
+  directories: []
+  profiles:
+    condor:
+      universe: vanilla
+      periodic_remove: (JobStatus == 5) && ((CurrentTime - EnteredCurrentStatus) >
+        10)
+    pegasus:
+      style: condor
+      data.configuration: condorio
+      clusters.num: 2

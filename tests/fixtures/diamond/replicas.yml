@@ -1,0 +1,10 @@
+x-pegasus:
+  apiLang: python
+  createdBy: stealey
+  createdOn: 01-29-26T17:29:48Z
+pegasus: 5.0.4
+replicas:
+- lfn: f.a
+  pfns:
+  - site: local
+    pfn: /Users/stealey/PegasusAI/pegasus-macos-local/diamond-workflow/diamond-workflow/input/f.a
